@@ -33,7 +33,8 @@ def train():
             if name=='neural':
                 write(WEB/(mode+'.json'),portable(model,shape,cut))
                 results[name]['shift']=shift(model,x[test],y[test],shape,cut)
-                results[name]['epochs']=model.n_iter_
+                results[name]['epochs']=model[-1].n_iter_
+                write(ROOT/'docs'/(mode+'-learning.json'),dict(loss=model[-1].loss_curve_,validation=model[-1].validation_scores_))
                 for row,probs in zip(samples,p,strict=True):
                     row[mode]=probs.round(9).tolist()
     write(WEB/'benchmark.json',report)
