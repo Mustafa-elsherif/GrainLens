@@ -1,0 +1,50 @@
+{
+  "ALL": {
+    "total": 2709,
+    "review": 612,
+    "errors": 191,
+    "missed": 64
+  },
+  "BARBUNYA": {
+    "total": 265,
+    "review": 32,
+    "errors": 25,
+    "missed": 8
+  },
+  "BOMBAY": {
+    "total": 104,
+    "review": 72,
+    "errors": 0,
+    "missed": 0
+  },
+  "CALI": {
+    "total": 326,
+    "review": 86,
+    "errors": 25,
+    "missed": 4
+  },
+  "DERMASON": {
+    "total": 709,
+    "review": 172,
+    "errors": 58,
+    "missed": 19
+  },
+  "HOROZ": {
+    "total": 372,
+    "review": 32,
+    "errors": 12,
+    "missed": 2
+  },
+  "SEKER": {
+    "total": 406,
+    "review": 38,
+    "errors": 13,
+    "missed": 7
+  },
+  "SIRA": {
+    "total": 527,
+    "review": 180,
+    "errors": 58,
+    "missed": 24
+  }
+}
