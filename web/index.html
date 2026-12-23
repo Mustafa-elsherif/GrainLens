@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GrainLens · مختبر الحبوب</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><strong dir="ltr">◒ GrainLens</strong><span data-i="tag"></span><a href="https://github.com/Mustafa-elsherif/GrainLens">GitHub ↗</a><button id="lang">English</button></nav></header>
+<main><h1 data-i="title"></h1><p data-i="lead"></p><p id="loading" role="status">جارٍ تحميل النماذج…</p>
+<div id="lab" hidden>
+<div class="two">
+<section><h2 data-i="scale"></h2><output id="pct"></output><input id="scale" type="range" min="70" max="130" step="10" value="100" dir="ltr" aria-label="Scale">
+<button id="restore" data-i="restore"></button><p data-i="policy"></p></section>
+<section><h2 data-i="trend"></h2><svg viewBox="0 0 510 205" id="chart" direction="ltr" role="img" aria-label="Test accuracy"></svg>
+<small data-i="legend"></small><details><summary data-i="table"></summary><table id="scores"></table></details></section></div>
+<div class="row"><b id="source"></b><a href="example.csv" download data-i="example"></a><button id="reset" data-i="reset"></button></div>
+<label><span data-i="load"></span> <input id="file" type="file" accept=".csv,text/csv"></label>
+<p data-i="privacy"></p><p id="warning" role="alert"></p>
+<div id="cards" aria-live="polite"></div>
+<section><div class="row"><label><span data-i="filter"></span> <select id="filter"></select></label>
+<label><span data-i="specimen"></span> <select id="id"></select></label>
+<button id="export" data-i="export"></button></div>
+<p id="empty" data-i="empty" hidden></p>
+<div id="detail"><div class="two"><div><svg viewBox="0 0 320 152" id="sketch" role="img" aria-label="Ellipse"></svg><p id="truth"></p></div>
+<div id="answers"></div></div><b id="decision"></b></div></section>
+<p data-i="note"></p></div></main>
+<footer>Mustafa ElSherif · <a href="https://doi.org/10.24432/C50S4B">Dry Bean · Köklü &amp; Özkan · UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
