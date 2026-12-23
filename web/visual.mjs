@@ -22,3 +22,14 @@ export function curve(root,benchmark,percent){
     }
   }
 }
+export function geometry(root,row,scale){
+  root.replaceChildren();
+  const [,,major,minor]=row.raw;
+  const f=114/Math.max(650,major);
+  svg(root,'rect',{width:320,height:152,rx:16,fill:'#f0ebdc'});
+  for(let i=10;i<320;i+=15)svg(root,'path',{d:'M'+i+' 133v'+(i%30===10?10:5),stroke:'#a79f8e'});
+  for(const [k,style] of [[scale,{fill:'#bd6a3b'}],[1,{fill:'none',stroke:'#4b3522','stroke-dasharray':'5 4'}]]){
+    svg(root,'ellipse',{cx:160,cy:67,rx:major*f*k,ry:minor*f*k,...style});
+  }
+  svg(root,'path',{d:'M'+(160-major*f*scale)+' 67h'+major*2*f*scale,stroke:'white'});
+}
