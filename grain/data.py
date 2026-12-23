@@ -25,3 +25,16 @@ def source():
         p.write_bytes(content)
     with ZipFile(io.BytesIO(content)) as z:
         return z.read('DryBeanDataset/Dry_Bean_Dataset.arff').decode('utf8')
+
+
+def rows():
+    text=source()
+    body=text.lower().index('@data')
+    data=[row for row in csv.reader(text[body+5:].splitlines()) if row and not row[0].startswith('%')]
+    if len(data)!=13611 or any(len(r)!=17 for r in data):
+        raise ValueError("Unexpected schema")
+    x=np.array([r[:-1] for r in data],dtype=float)
+    y=np.array([CLASSES.index(r[-1].strip()) for r in data])
+    if not np.isfinite(x).all() or (x<=0).any():
+        raise ValueError("Invalid measurement")
+    return x,y
