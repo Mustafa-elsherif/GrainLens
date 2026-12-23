@@ -1,3 +1,44 @@
 # GrainLens
 
-A local review lab for dry bean morphology and sensitivity to imaging scale.
+**Would a closer camera change the predicted variety?**
+
+[Try the Arabic and English lab](https://mustafa-elsherif.github.io/GrainLens/) · [Download releases](https://github.com/Mustafa-elsherif/GrainLens/releases) · [Pilot inquiries](SERVICES.md)
+
+غيّر مقياس التصوير وقارن نتائج شبكتين عصبيتين لتصنيف سبعة أصناف فاصوليا. حمّل ملف قياساتك محليًا وراجع الحالات التي اختلف فيها النموذجان.
+
+![GrainLens showing the magnification experiment and specimen measurements](docs/images/live.png)
+
+At the dataset's original scale, the neural classifier using size and shape reached **92.95% accuracy**. Increasing lengths by 20% and areas by 44% reduced it to **49.80%**. A second network using only dimensionless ratios stayed at **78.96%**. This is a controlled calculation on descriptors. Physical camera changes can also affect segmentation.
+
+## Try a batch
+
+1. Change the slider from 100% to 120%. Both trained networks rescore all 2,709 held-out specimens locally.
+2. Filter for disagreement and inspect the first-choice scores and candidate sets. The ellipse illustrates measured axes.
+3. Load [example.csv](web/example.csv) or your own [six measurements](docs/DATA.md). No image upload is required. Accuracy is hidden for unlabeled batches.
+4. Download a JSON review list. Row identifiers are included, raw measurements are excluded.
+
+The review rule missed 64 of 191 size-model mistakes at original scale. This is a research and teaching tool. It cannot certify a commercial lot.
+
+## Model comparison
+
+| Method | Size + shape accuracy | Shape-only accuracy |
+|---|---:|---:|
+| Class prior | 26.17% | 26.17% |
+| Logistic regression | 92.65% | 76.26% |
+| Histogram gradient boosting | **93.10%** | 78.00% |
+| Neural network | 92.95% | **78.96%** |
+
+The browser ships the neural pair for compact local inference. The tree benchmark is included in the [complete results](web/benchmark.json). See [methods](docs/METHODS.md) for confidence sets, split sizes and limitations.
+
+## Run without a hosted API
+
+```sh
+git clone https://github.com/Mustafa-elsherif/GrainLens
+cd GrainLens
+python -m grain web/example.csv
+python -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open [localhost](http://127.0.0.1:8080). Python 3.12 can score CSV rows using only the standard library. [Training and tests](docs/REPRODUCE.md) · [MCP tools](docs/MCP.md) · [Security](SECURITY.md)
+
+By Mustafa ElSherif. [MIT code license](LICENSE). Modified [Dry Bean data](https://doi.org/10.24432/C50S4B) by Murat Köklü and İlker Ali Özkan, UCI, CC BY 4.0.
