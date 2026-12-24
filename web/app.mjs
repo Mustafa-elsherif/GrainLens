@@ -9,7 +9,7 @@ function el(tag,value){
 }
 function start(size,shape,samples,bench){
   const s=new Session([size,shape],samples),names=size.classes;
-  let ar=true,t,selected;
+  let t,selected;
   function detail(){
     const item=selected.find(r=>String(r.row.id)===$('id').value);
     $('detail').hidden=!item;$('empty').hidden=!!item;
@@ -44,10 +44,7 @@ function start(size,shape,samples,bench){
     choose();
   }
   function language(){
-    t=ar?labels.ar:labels.en;
-    document.documentElement.lang=ar?'ar':'en';
-    document.documentElement.dir=ar?'rtl':'ltr';
-    $('lang').textContent=ar?'English':'العربية';
+    t=labels;
     document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i]);
     const mode=$('filter').value;
     $('filter').replaceChildren(...['all','review','split','uncertain'].map((v,i)=>new Option(t.filters[i],v)));
@@ -61,7 +58,6 @@ function start(size,shape,samples,bench){
     }));
     render();
   }
-  $('lang').onclick=()=>{ar=!ar;language()};
   $('scale').oninput=()=>{s.scale(Number($('scale').value));render()};
   $('restore').onclick=()=>{s.scale(100);render()};
   $('id').onchange=detail;
@@ -84,4 +80,4 @@ function start(size,shape,samples,bench){
 }
 Promise.all(['size','shape','samples','benchmark'].map(async k=>{
   const r=await fetch(k+'.json');if(!r.ok)throw Error();return r.json();
-})).then(d=>start(...d)).catch(()=>$('loading').textContent='تعذّر تحميل التجربة · Data unavailable');
+})).then(d=>start(...d)).catch(()=>$('loading').textContent='Data unavailable. Check your connection and reload.');

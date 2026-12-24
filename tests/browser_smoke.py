@@ -15,8 +15,10 @@ def exercise(page, width):
     page.set_default_timeout(12000)
     page.goto(f"http://127.0.0.1:{http.server_port}/", wait_until="networkidle")
     page.locator("#lab").wait_for()
+    assert page.locator("html").get_attribute("lang") == "en"
+    assert page.locator("#lang").count() == 0
+    assert page.locator(".field img").evaluate("x=>x.naturalWidth>0")
     assert "92.95%" in page.inner_text("#cards")
-    page.click("#lang")
     page.locator("#scale").press("End")
     assert "34.55%" in page.inner_text("#cards")
     assert "78.96%" in page.inner_text("#cards")
@@ -32,7 +34,6 @@ def exercise(page, width):
     )
     page.locator("#warning").filter(has_text="Invalid").wait_for()
     page.click("#reset")
-    page.click("#lang")
     assert "92.95%" in page.inner_text("#cards")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert not errors, errors

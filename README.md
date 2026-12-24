@@ -1,10 +1,11 @@
 # GrainLens
 
+Move the scale slider to compare two trained networks on the same specimen measurements. The browser processes uploaded CSV files locally.
+
 **Would a closer camera change the predicted variety?**
 
-[Try the Arabic and English lab](https://mustafa-elsherif.github.io/GrainLens/) · [Download releases](https://github.com/Mustafa-elsherif/GrainLens/releases) · [Pilot inquiries](SERVICES.md)
+[Try the lab](https://mustafa-elsherif.github.io/GrainLens/) · [Download releases](https://github.com/Mustafa-elsherif/GrainLens/releases) · [Pilot inquiries](SERVICES.md)
 
-غيّر مقياس التصوير وقارن نتائج شبكتين عصبيتين لتصنيف سبعة أصناف فاصوليا. حمّل ملف قياساتك محليًا وراجع الحالات التي اختلف فيها النموذجان.
 
 ![GrainLens showing the magnification experiment and specimen measurements](docs/images/live.png)
 
@@ -42,3 +43,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory web
 Open [localhost](http://127.0.0.1:8080). Python 3.12 can score CSV rows using only the standard library. [Training and tests](docs/REPRODUCE.md) · [MCP tools](docs/MCP.md) · [Security](SECURITY.md)
 
 By Mustafa ElSherif. [MIT code license](LICENSE). Modified [Dry Bean data](https://doi.org/10.24432/C50S4B) by Murat Köklü and İlker Ali Özkan, UCI, CC BY 4.0.
+
+## Image credit
+
+Photograph · [Mixed dry beans](https://commons.wikimedia.org/wiki/File:Dry_beans.jpg) by QuimGil, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Resized and cropped for display under the same terms. The photograph is illustrative and separate from the benchmark data.
