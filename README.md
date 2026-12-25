@@ -10,6 +10,10 @@
 
 At the dataset's original scale, the neural classifier using size and shape reached **92.95% accuracy**. Increasing lengths by 20% and areas by 44% reduced it to **49.80%**. A second network using only dimensionless ratios stayed at **78.96%**. This is a controlled calculation on descriptors. Physical camera changes can also affect segmentation.
 
+## How it works
+
+![How it works. Bean images: Measurements of 13,543 beans. 2,709 are kept for the test. Size and shape: One network sees lengths and areas. Shape only: The other sees ratios, which no camera can stretch. Rescale: Lengths grow by 20%, areas by 44%. Compare: Where the two disagree, a person looks.](docs/diagrams/how-it-works.webp)
+
 ## Try a batch
 
 1. Change the slider from 100% to 120%. Both trained networks rescore all 2,709 held-out specimens locally.
@@ -20,6 +24,8 @@ At the dataset's original scale, the neural classifier using size and shape reac
 The review rule missed 64 of 191 size-model mistakes at original scale. This is a research and teaching tool. It cannot certify a commercial lot.
 
 ## Model comparison
+
+![What a closer camera does. Accuracy before and after lengths grow by 20%.](docs/diagrams/results.webp)
 
 | Method | Size + shape accuracy | Shape-only accuracy |
 |---|---:|---:|
